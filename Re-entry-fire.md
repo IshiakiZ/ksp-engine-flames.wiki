@@ -1,4 +1,9 @@
-# The re-entry fire (0.4.0)
+# The re-entry fire (0.4.0; taken out of the releases in 0.5.0)
+
+**Not in 0.5.0:** the owner, 2026-10-21: "Reentry fire: we're going to need to work on it a lot, so don't get rid of it, but
+save it for later. Don't release it". It is kept in the development build while it is made again (from photographs and films
+of real re-entries: a small, far brighter head standing off the face, a thin sheath, a long cooling wake); a release build has
+no switch for it and leaves the game's own streaks. What follows is 0.4.0's.
 
 Asked for on 2026-10-14: "make the heat fire when entering an atmosphere better". It needs
 [Volumetric Explosions](https://github.com/IshiakiZ/ksp-volumetric-explosions) 0.7.0 or later; with an older one it does
@@ -46,3 +51,9 @@ first, about 29 after its tuning (about what an engine's flame costs).
   sideways, a craft breaking up, or another world's air (Eve, Duna, Laythe): the colours are the same in every air.
 * It costs a few milliseconds a frame while it burns.
 * No shader was changed for it, so on Windows it uses the shaders already built there; it has not been run on Windows.
+
+## With Smooth Running
+
+The glow's light hangs from the craft's model, so that where Smooth Running carries the craft on between the game's
+physics steps it goes with it: left loose, it would stand behind a craft coming in from orbit by up to forty metres
+(2026-10-18). The fire itself is drawn by Volumetric Explosions, which carries it with its craft.

@@ -139,8 +139,44 @@ engine is running.)
 
 How hard an engine is running is taken from how much it burns of what it could, not from how hard it
 pushes: a vacuum engine at sea level pushes little and burns as much as ever. A throttled engine's flame
-is shorter and fainter. When an engine stops, the gas already out is gone in a quarter of a second, and
-the flames the game had are given back a moment after.
+is shorter and fainter.
+
+The game lights an engine at full thrust at once and puts it out at once; a real one does neither (since 0.5.0;
+"Engines start and stop as real ones do", on as installed):
+
+* **Starting,** a liquid engine's thrust builds over a second or so: the flame grows out of the bell. A kerosene engine
+  is lit by a squirt of triethylaluminium and triethylborane, which burn by themselves in air with the green of the
+  boron: for the first half second its flame is that green (the flash at the nozzles of a Merlin or an F-1 as it starts;
+  Volumetric Explosions 0.8.0's fire of its own, "an igniter's"), before the kerosene takes over. A solid motor's igniter
+  fires down its whole bore at once: its flame comes out in a burst, nearly twice as bright for a fifth of a second.
+* **Stopping,** the propellant in the lines and the chamber burns away: a liquid engine's flame falls back into the bell
+  in a third of a second; a solid motor tails off over a second and a half, the last of its grain burning out unevenly,
+  in chuffs. The gas already out goes on where it was going, as before.
+* **Starving,** an engine whose tanks are running dry (the game's own measure: how much of the propellant it asks for it
+  gets) gulps gas with its propellant: the flame flickers and stutters before it goes out.
+
+## Jets (since 0.5.0)
+
+A jet's own exhaust is next to nothing to see: hot clear air, which the game shimmers. With its afterburner lit (fuel
+burnt again in the tail pipe) it is a long thin flame: blue-violet where it burns (the light of the CH and C2 radicals in
+burning fuel), a row of yellow-white shock diamonds where the gas is squeezed and the fuel left in it lights again, and an
+orange tail; by day most of what is seen is the diamonds. The Panther in its wet mode, the Whiplash and the RAPIER
+breathing air, and any engine whose mode is named for an afterburner, burn so: Volumetric Explosions 0.8.0's fire of its
+own, "an afterburner's", some seven nozzles long at full throttle. Dry jets and turbofans keep the game's own.
+
+## A vacuum engine's bell (since 0.5.0)
+
+An engine that works in thick air is cooled by its own fuel running through the walls of its chamber and nozzle, and its
+bell stays dark. An engine made for vacuum carries a long nozzle extension that nothing cools but its own light: through
+a burn it heats until it gives off as much as the gas gives it, some 1,400 to 1,500 K at full thrust, and glows dull red,
+cherry, then orange (the Merlin Vacuum's niobium skirt seen from the second stage in every Falcon 9 film, the Apollo
+service engine's); after the burn it cools within seconds, red again before it goes dark. Which engines: those that
+push more than a third better in vacuum than at the ground (the Terrier, the Poodle, the Wolfhound, the Rhino, the
+Cheetah; not the Swivel or the Mainsail). Which meshes: the engine's own that lie about its thrust's axis between its
+throat and its mouth, each given an emissive colour of its own: a black body's at the bell's heat, invisible under
+800 K. A skirt a millimetre thick holds little heat for what it gives off at these heats (some 1,600 J a square metre for
+each degree, against 2.4 x 10^5 W off each side at 1,400 K): it comes to its heat within a few seconds and, the gas gone,
+loses some 240 degrees a second at first and sixty at a thousand, dark again ten to fifteen seconds after the engine stops. A setting, "Vacuum engines' bells glow with heat".
 
 ## The other flames
 
@@ -148,6 +184,17 @@ While a flame is burning for an engine, everything on that engine's part that is
 Waterfall's shaders is hidden, and so is every particle effect on it except smoke (smoke is what has
 "smoke" in its name, or in the name of what it hangs from). They are hidden, not removed: switch the mod
 off, or the setting "Hide the game's own flames", and they are back.
+
+## Smoke "half see-through" (issue #1)
+
+A player saw the smoke go half see-through ([issue #1](https://github.com/IshiakiZ/ksp-engine-flames/issues/1), 2026-10-12, with
+a picture of a methane engine's flame in a vacuum; when and where the smoke did it, not yet said). Looked for wherever it can
+happen (the round of 2026-10-18 to 20): the one place found was a fast rocket's trail high up, seen from far off at dusk, its
+newest part drawn as a row of dashes with the sky through the gaps, from 18 to 26 km up (2026-10-18). The engines' smoke is the
+explosions mod's (Volumetric Explosions), laid in patches two kilometres long at speed, and each patch had stopped laying a frame
+before the next began: a stretch of 20 to 30 m left bare at every join, which from far off read as a broken, see-through line.
+Mended in Volumetric Explosions 0.8.0 (a trail's next patch takes up its laying where the last one left off); filmed again at
+dusk on 2026-10-20 with the same views (`tools/dev/scratch-2026-10-18b/duskdash.py`), the trail was whole in every picture.
 
 ## What it costs
 
