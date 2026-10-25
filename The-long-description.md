@@ -42,6 +42,11 @@ settings and leaves the game's flames as they are.
   as a sheet of fire; it does the same on a building, the ground or another craft.
 * **It stays on its nozzle.** The air it burns in goes along with the ship, so the flame is as steady at
   nine hundred metres a second as on the pad, and is swept back when the ship flies aslant.
+* **RCS puffs** (0.6.0). An RCS thruster's gas glows with nothing: what films of real ones show is the gas catching the
+  sun. So each thruster that fires gets a jet that is lit as that is: a bright cone seen towards the sun, with a flash as
+  each pulse begins; faint wisps side on; fainter still with the sun behind the camera; nothing in a planet's shadow. A
+  Vernor (fuel and oxidiser) glows faintly salmon at its nozzle as well; in air the jet is a short whitish puff. In place of
+  the game's white jets and Waterfall's plumes, which are drawn as bright at night as by day.
 
 ![The same craft at the same place, before and with Engine Flames](img/engine-flames-beside.jpg)
 
@@ -65,6 +70,8 @@ In the Keystone window (the keystone button on the game's toolbar, or Option-K o
 | How bright | 1 | |
 | How long | 1 | |
 | How wide | 1 | a nozzle's width is measured from the engine's model; this corrects it |
+| Flames light what is round them | on | a running engine lights the craft and the ground; left to Natural Light or Engine Lighting where installed |
+| RCS puffs | on | off: the game's (or Waterfall's) RCS jets |
 | Hide the game's own flames | on | off: both are drawn |
 
 ## Good to know
@@ -84,9 +91,10 @@ In the Keystone window (the keystone button on the game's toolbar, or Option-K o
   show.
 * How bright a flame is to the eye also depends on the camera: where [Natural Light](https://github.com/IshiakiZ/ksp-natural-light)
   is installed its exposure closes a little for a flame by day and a good deal by night, as a real camera's does.
-* It gives off no light of its own on the ship or the ground (the [Natural Light](https://github.com/IshiakiZ/ksp-natural-light)
-  mod's engine lamps do that); it does light the smoke of [Rocket Smoke](https://github.com/IshiakiZ/ksp-rocket-smoke), which
-  is made to go with it.
+* It lights the craft and the ground round a running engine (since 0.5.0, "Flames light what is round them"), more
+  strongly as the daylight goes; where [Natural Light](https://github.com/IshiakiZ/ksp-natural-light) or the Engine Lighting mod is
+  installed, they light it instead. It lights the smoke of [Rocket Smoke](https://github.com/IshiakiZ/ksp-rocket-smoke), which is made
+  to go with it.
 * It costs less than the flames it hides, where it was measured. A Kerbal X (seven engines) left the pad
   at 35 to 38 frames a second with the game's and Waterfall's flames and at 40 with these, and climbed at 40
   to 42 and at 44 to 46 (two flights each way, on an Apple M5 Pro at 1280 by 720, with Scatterer, EVE, TUFX,

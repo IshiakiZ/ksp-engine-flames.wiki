@@ -178,6 +178,44 @@ throat and its mouth, each given an emissive colour of its own: a black body's a
 each degree, against 2.4 x 10^5 W off each side at 1,400 K): it comes to its heat within a few seconds and, the gas gone,
 loses some 240 degrees a second at first and sixty at a thousand, dark again ten to fifteen seconds after the engine stops. A setting, "Vacuum engines' bells glow with heat".
 
+## RCS puffs (since 0.6.0)
+
+A monopropellant thruster (hydrazine broken down over a hot catalyst, which is what the game's monopropellant stands for)
+throws out gas with nothing in it that glows. What shows in the films of spacecraft manoeuvring is the plume catching the
+sun: propellant frozen as it left unburnt, most of it as each pulse begins, spreading from the nozzle. So it is lit as
+small ice is: Henyey and Greenstein's phase function with g = 0.5 (light thrown mostly forward: six times as bright seen
+towards the sun as side on, two fifths as bright seen with the sun behind), with a fifth of it all round; by how hard the
+thruster fires, four times that for a sixth of a second as a pulse begins, gone within a few hundredths of a second as
+the valve shuts; and none at all in a planet's shadow. A Vernor (fuel and oxidiser) glows faintly salmon at its nozzle as
+well, sun or none. In air the jet is stopped within a short way (a third of its length at sea level) and mixes into the air
+round it, and what it mixes with turns to vapour for a moment where it cools, as the white puffs of real boosters' cold-gas
+thrusters in the films of their flights: a white ball at the end of the short jet, lit by the sun and the sky as a cloud is,
+more of it the thicker the air. (Drawn as frost alone, a pod's jets in thick air by day were too faint and small to be seen at
+all, with the game's own hidden.)
+
+The explosions' air, where the flames burn, is far too coarse for a jet a few centimetres across, so each jet that fires
+is drawn: a square along the jet's line, turned to face the camera about it, with a picture of a jet seen from the side,
+and seen end on a round one. A jet let out into a vacuum spreads in a cone and its gas goes on at one speed, so as much of
+it passes each step of the way: seen from the side as much light comes from each length of it, spread over a width that
+grows with the way out. So it is brightest at the nozzle and fades as one over the way out, its spread a Gaussian in the
+angle from its line, windowed to nothing well inside the square. (Fading as one over the square of the way out, tried
+first, put all the light in a bulb at each thruster block.) Two metres long in a vacuum for a kilonewton of thrust, by the
+square root of the thrust beyond.
+
+Where the jets are drawn is reckoned as the flight's own cameras draw, not in the frame's scripts: where the Smooth Running
+mod is on, the craft are carried on to the frame's own moment just before the cameras draw, up to forty metres a frame in
+orbit, and jets placed earlier stood that far behind their nozzles.
+
+While a part's jets are drawn so, the game's own RCS jets on it and Waterfall's plumes are hidden (with "Hide the game's own
+flames"), as for the engines' flames; the setting "RCS puffs" off, they are back.
+
+Tried (2026-10-24, the Mac, a craft with four RV-105s in an 80 km orbit): towards the sun, bright cones and a flash at each
+pulse; side on, faint wisps; with the sun behind the camera, fainter still against the lit planet; in Kerbin's shadow,
+nothing. A film of a turn under SAS, a push sideways and taps, looked at frame by frame: no flicker, jumps or jitter. On
+Windows too (the PC, Direct3D 11, the same day: a Kerbal X's pod jets in orbit, nothing in Kerbin's shadow, soft cones in the
+sun, the same firings filmed without flicker or jitter). In air (2026-10-25, a lone Mk1-3 pod on the pad by day): a small
+white puff at each port that fires, half a metre or so for its 1 kN.
+
 ## The other flames
 
 While a flame is burning for an engine, everything on that engine's part that is drawn with one of
@@ -216,9 +254,11 @@ measured: the camera inside a flame, a ship of dozens of nozzles, a slower compu
 * Shock diamonds that come of the gas itself: gas worked out in bits a third of a nozzle across does not
   form them. The ones in a hydrogen or methane flame are drawn where they would stand, in up to eight of a
   ship's jets; a kerosene or solid-fuel flame is too bright for any to show, as a real one's is to a camera.
-* Light on the ship and the ground. It gives off none: what lights the pad at lift-off in the pictures
-  is the Natural Light mod's lamps at the engines, where that is installed, or nothing. (It does light the
-  smoke of Rocket Smoke.)
+* Light of its own where Natural Light or the Engine Lighting mod is installed: they light every running engine,
+  whoever draws its flame, and this leaves it to them. Without them it lights the craft and the ground itself
+  (the setting "Flames light what is round them": a lamp below each of the two strongest flames' bells, and one where
+  a flame reaches the ground, as bright as the thrust and what burns make it, the fuel's colour). It lights the smoke
+  of Rocket Smoke.
 * Smoke. That is Rocket Smoke's; without it the game's own smoke is left as it is.
 * Anything where Volumetric Explosions cannot draw a volume: there it says so and leaves the game's flames.
   (On Windows that mod's shaders are built for Direct3D, and the flames were seen there on 2026-10-10, by day
