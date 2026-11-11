@@ -62,7 +62,10 @@ into `GameData` beside them.
 
 ## Settings
 
-In the Keystone window (the keystone button on the game's toolbar, or Option-K on a Mac, Alt-K elsewhere).
+In the Keystone window (the keystone button on the game's toolbar, or Option-K on a Mac, Alt-K elsewhere). With Keystone
+0.11.0 the page has a Simple view (the settings most worth knowing) and an Advanced one (every setting): the fine details
+marked *Advanced* (0.7.0) are in the Advanced view only, and with an older Keystone on the page with the rest. Each as
+installed is the flame as it was before them.
 
 | Setting | Installed as | |
 | --- | --- | --- |
@@ -70,7 +73,16 @@ In the Keystone window (the keystone button on the game's toolbar, or Option-K o
 | How bright | 1 | |
 | How long | 1 | |
 | How wide | 1 | a nozzle's width is measured from the engine's model; this corrects it |
+| Flame at the least throttle *Advanced* | 0.3 | how long a flame is with its engine throttled right down, against its length at full throttle: 1, as long whatever the throttle |
+| How unevenly the gas comes out *Advanced* | 1 | in pulses and lumps (with Volumetric Explosions 0.6.4 or later): 0, perfectly even. Filmed at 3: the flame's length changes from moment to moment and its far end gathers into big lumps of fire |
+| How far the jet wavers *Advanced* | 0.05 | how far aside the whole jet wavers, against how far it goes on |
+| Engines start and stop as real ones do | on | a flame builds over a second as its engine lights, falls back as it stops, flickers as the tanks run dry. Off: it comes and goes at once |
+| How long they take to start and stop *Advanced* | 1 | 1: about a second to build; 3, three |
+| A kerosene engine's green igniter flash *Advanced* | on | the first half second of a kerosene engine's light (with Volumetric Explosions 0.8.0 or later) |
+| Vacuum engines' bells glow with heat | on | through a long burn a vacuum engine's bell glows dull red, then orange, and cools after it |
+| How fast the bells heat and cool *Advanced* | 1 | |
 | Flames light what is round them | on | a running engine lights the craft and the ground; left to Natural Light or Engine Lighting where installed |
+| How strongly *Advanced* | 1 | how strongly the flames light the craft and the ground (this mod's own light, not Natural Light's or Engine Lighting's) |
 | RCS puffs | on | off: the game's (or Waterfall's) RCS jets |
 | Hide the game's own flames | on | off: both are drawn |
 
