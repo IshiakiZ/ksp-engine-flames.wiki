@@ -6,6 +6,7 @@ if it is not where Steam puts it), `Keystone.dll` from [Keystone](https://github
 `VolumetricExplosions.dll` from [Volumetric Explosions](https://github.com/IshiakiZ/ksp-volumetric-explosions):
 the copies installed in the game, or built copies of those repositories beside this one.
 
-There is no shader of its own: the flames are drawn by Volumetric Explosions.
+There is no shader of its own: the flames are drawn by Volumetric Explosions (by its particle engine, not its
+simulated air).
 
 This repository is made from a workspace that holds several mods side by side; changes arrive here from there.

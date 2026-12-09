@@ -7,8 +7,9 @@ bright the gas was at each place in it. It was a careful shape, with shock diamo
 looked drawn. A real flame looks as it does because of what the gas in it is doing, and no rule about
 places has that in it.
 
-So a flame is now what an explosion's fire is in [Volumetric Explosions](https://github.com/IshiakiZ/ksp-volumetric-explosions),
-and is made by that mod. Every frame, each running nozzle puts out some dozens of bits of burning gas.
+So a flame is now burning gas worked out by [Volumetric Explosions](https://github.com/IshiakiZ/ksp-volumetric-explosions)
+in its particle engine, the one that made all of that mod's fire and smoke before its 0.13 (see below). Every
+frame, each running nozzle puts out some dozens of bits of burning gas.
 Each bit:
 
 * leaves the nozzle's mouth along the jet, the ones in the middle of the jet fastest and hottest;
@@ -18,14 +19,23 @@ Each bit:
 * cools: white-hot for more than half the flame's length, then yellow, and out through orange at its end;
 * is turned where it strikes the ground or a building, and runs on along it.
 
-About thirteen hundred of these are alive at once for each nozzle. They are put on a grid of cells, as a blast's
-smoke and fire are, and the grid is drawn as one lit volume: for every pixel the line of sight is walked
+About thirteen hundred of these are alive at once for each nozzle. They are put on a grid of cells, as the particle
+engine's smoke and fire are, and the grid is drawn as one lit volume: for every pixel the line of sight is walked
 through it and the light of the gas along it is added up. The flame's reach, its flicker, the way it is swept
 back when a ship flies aslant and the way it lies on a launch pad are whatever the gas did. (What is laid
 down beforehand: the pattern that streaks it and tears its edge, and a clear flame's shock diamonds. See below.)
 
 This mod's own part in it is small. It says which engines are rocket engines, what each burns, where each
 nozzle's mouth is and how wide, and how hard the engine is running; and it hides the flames the game had.
+
+From Volumetric Explosions 0.13, on Windows with Direct3D 11, that mod also has a simulated air (its setting
+`simulated_air`): fire and smoke worked out as moving air, in windows of cells. It makes the engines' smoke, as
+Rocket Smoke says for each nozzle, and the fire and smoke of blasts. It does not make the engines' flames: this
+mod's are still bits of gas in the particle engine, in a patch of air beside the windows (see below). While any
+of them burns, and for a second after the last, the simulated air draws no engine flame and throws no engine
+light of its own, so that nothing is drawn twice; the smoke at the nozzles is still lit by the air's own flame
+there, which it does not draw. Where the simulated air does not run (on OpenGL, with `simulated_air` off, or on
+a card too slow for it), everything is particles, as before.
 
 ## How it is drawn: bright first, then fire
 
@@ -51,7 +61,8 @@ Explosions 0.6.0) a kerosene or solid-fuel flame is what a real one is to a came
   of just like blurred color"). It is carried down the jet fast at the nozzle, where that smoothing draws it
   out into streaks, as gas going that fast looks, and slower and less drawn out the further down, until at
   the flame's end it is the slow lumps of a fire; and it opens out with the jet.
-* **Drawn whole.** A ship's flames are drawn at the screen's own size (the smoke round about at half size).
+* **Drawn whole.** A ship's flames are drawn at the screen's own size (the particle engine's smoke round about at
+  half size).
 
 ## Each fuel its own
 
@@ -223,13 +234,22 @@ Waterfall's shaders is hidden, and so is every particle effect on it except smok
 "smoke" in its name, or in the name of what it hangs from). They are hidden, not removed: switch the mod
 off, or the setting "Hide the game's own flames", and they are back.
 
+The smoke is left, but moved (since 0.8.1). The game makes it at the nozzle, for its own flame of a few
+metres; behind this mod's, some fifty metres for a Mainsail, it poured out through the fire and billowed from
+its middle, where a real rocket's exhaust is clear while it burns and its trail begins at the tips of its
+flame. So while a flame burns, each emitter of the game's smoke on its engine is moved down the jet to eight
+tenths of the flame's length past the rim, where the flame thins into its tips, or to 1.5 m short of the
+ground or the pad where the jet meets them first. It is put back where it was a moment after the flame goes
+out, or when "Hide the game's own flames" is switched off. Where Rocket Smoke draws the smoke, the game's is
+hidden and there is nothing to move.
+
 ## Smoke "half see-through" (issue #1)
 
 A player saw the smoke go half see-through ([issue #1](https://github.com/IshiakiZ/ksp-engine-flames/issues/1), 2026-10-12, with
 a picture of a methane engine's flame in a vacuum; when and where the smoke did it, not yet said). Looked for wherever it can
 happen (the round of 2026-10-18 to 20): the one place found was a fast rocket's trail high up, seen from far off at dusk, its
-newest part drawn as a row of dashes with the sky through the gaps, from 18 to 26 km up (2026-10-18). The engines' smoke is the
-explosions mod's (Volumetric Explosions), laid in patches two kilometres long at speed, and each patch had stopped laying a frame
+newest part drawn as a row of dashes with the sky through the gaps, from 18 to 26 km up (2026-10-18). The engines' smoke was then
+the explosions mod's particles (Volumetric Explosions), laid in patches two kilometres long at speed, and each patch had stopped laying a frame
 before the next began: a stretch of 20 to 30 m left bare at every join, which from far off read as a broken, see-through line.
 Mended in Volumetric Explosions 0.8.0 (a trail's next patch takes up its laying where the last one left off); filmed again at
 dusk on 2026-10-20 with the same views (`tools/dev/scratch-2026-10-18b/duskdash.py`), the trail was whole in every picture.
@@ -249,6 +269,19 @@ Natural Light and Natural Weather installed, the game drawing as fast as it coul
 The seven flames were about 6,000 bits of gas in one patch of air, three times what they were in 0.2.0. Not
 measured: the camera inside a flame, a ship of dozens of nozzles, a slower computer.
 
+Beside Volumetric Explosions 0.13's simulated air, which then makes Rocket Smoke's smoke while these flames stay
+in the particle engine (0.8.1 and the other release builds, 2026-12-06, on Windows with Direct3D 11, an NVIDIA RTX
+4080 SUPER at 1280 x 720, `high`; one Kerbal X each way, unfilmed, its outer boosters dropped at 0.6 s; frames a second
+from the mean frame, the test's still pictures left out):
+
+| | Standing on the pad | Its first 4 s | 4 to 8 s | 8 to 12 s | 12 to 16 s |
+| --- | --- | --- | --- | --- | --- |
+| The game's own flames | 233 frames a second | 91 | 57 | 52 | 46 |
+| These | 256 | 74 | 51 | 51 | 44 |
+
+So here they cost 0.7 to 2.5 ms a frame while the seven engines burn, the most in the first seconds; standing, the
+two differ by no more than one flight differs from the next.
+
 ## What it does not do
 
 * Shock diamonds that come of the gas itself: gas worked out in bits a third of a nozzle across does not
@@ -258,14 +291,16 @@ measured: the camera inside a flame, a ship of dozens of nozzles, a slower compu
   whoever draws its flame, and this leaves it to them. Without them it lights the craft and the ground itself
   (the setting "Flames light what is round them": a lamp below each of the two strongest flames' bells, and one where
   a flame reaches the ground, as bright as the thrust and what burns make it, the fuel's colour). It lights the smoke
-  of Rocket Smoke.
-* Smoke. That is Rocket Smoke's; without it the game's own smoke is left as it is.
+  of Rocket Smoke where Volumetric Explosions draws that as particles; in the simulated air that smoke is lit by
+  the air's own flame at the nozzles, which it does not draw.
+* Smoke. That is Rocket Smoke's; without it the game's own smoke is left, moved to where the flame ends (see
+  above).
 * Anything where Volumetric Explosions cannot draw a volume: there it says so and leaves the game's flames.
   (On Windows that mod's shaders are built for Direct3D, and the flames were seen there on 2026-10-10, by day
   and by night, liquid engines and solid boosters: as they were in 0.2.0. The bright flames of 0.3.0 were seen
   there on 2026-10-11, by day, with Volumetric Explosions 0.6.3's shaders built for Direct3D again that day:
   Kerbal X and Kerbal 1-5 from the pad, as on OpenGL on the same computer. Not at night, and no shock diamonds
-  made out from 75 m.)
+  made out from 75 m. Since 0.7.0 the mod is made and tried on Windows alone, by day and by night.)
 * More than four ships' flames at once, and no more than about 5,000 bits of gas a second from any one
   nozzle (some 1,300 alive at a time): a cluster of very many engines is drawn with fewer bits each as the
   scene fills up.

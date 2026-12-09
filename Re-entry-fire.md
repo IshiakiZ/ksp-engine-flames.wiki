@@ -1,9 +1,10 @@
-# The re-entry fire (0.4.0; taken out of the releases in 0.5.0)
+# The re-entry fire (not in the releases)
 
-**Not in 0.5.0:** the owner, 2026-10-21: "Reentry fire: we're going to need to work on it a lot, so don't get rid of it, but
+**Not in the releases:** the owner, 2026-10-21: "Reentry fire: we're going to need to work on it a lot, so don't get rid of it, but
 save it for later. Don't release it". It is kept in the development build while it is made again (from photographs and films
 of real re-entries: a small, far brighter head standing off the face, a thin sheath, a long cooling wake); a release build has
-no switch for it and leaves the game's own streaks. What follows is 0.4.0's.
+no switch for it, draws none and leaves the game's own streaks. What follows is the re-entry fire as 0.4.0 had it, the one
+release it was in.
 
 Asked for on 2026-10-14: "make the heat fire when entering an atmosphere better". It needs
 [Volumetric Explosions](https://github.com/IshiakiZ/ksp-volumetric-explosions) 0.7.0 or later; with an older one it does
@@ -36,7 +37,8 @@ light.
 
 ## Settings (Engine Flames' Keystone page)
 
-On or off; how bright; whether the game's own streaks are hidden.
+In 0.4.0 and in the development build (a release build has none): on or off; how bright; whether the game's own
+streaks are hidden.
 
 ## What was tried
 
@@ -50,7 +52,8 @@ first, about 29 after its tuning (about what an engine's flame costs).
 * A first version, tuned by eye on one capsule at one speed. Not yet tried on a spaceplane, a long stage falling
   sideways, a craft breaking up, or another world's air (Eve, Duna, Laythe): the colours are the same in every air.
 * It costs a few milliseconds a frame while it burns.
-* No shader was changed for it, so on Windows it uses the shaders already built there; it has not been run on Windows.
+* No shader was changed for it, so on Windows it uses the shaders already built there; 0.4.0's was not run on Windows,
+  and the development build's has been since.
 
 ## With Smooth Running
 
